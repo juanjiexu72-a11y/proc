@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ProCount">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ProCount｜全能计算中心</title>
+<style>
+:root{--bg:#0b1422;--panel:#142238;--panel2:#1a2b43;--line:#2b3d56;--text:#eef4fb;--muted:#9fb0c5;--accent:#62d6c5;--accent2:#83aefb;--danger:#ff8585;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,#1e3551 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:11px 14px;transition:.15s}button:hover{border-color:var(--accent);transform:translateY(-1px)}button.primary{background:var(--accent);color:#08201e;border-color:transparent;font-weight:750}button.ghost{background:transparent}button.danger{color:var(--danger)}input,select{width:100%;background:#0d1929;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--accent)}.app{max-width:1180px;margin:auto;padding:24px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#6c9cf5);display:grid;place-items:center;color:#09201f;font-weight:900;font-size:21px}.brand h1{font-size:21px;margin:0;letter-spacing:.3px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:225px 1fr;gap:18px}.nav,.panel,.stat{background:rgba(20,34,56,.92);border:1px solid var(--line);border-radius:var(--radius)}.nav{padding:12px;height:max-content;position:sticky;top:16px}.nav button{width:100%;text-align:left;margin:3px 0;background:transparent;border-color:transparent}.nav button.active{background:#203750;border-color:#34516e;color:var(--accent)}.nav small{display:block;color:var(--muted);padding:13px 10px 5px;text-transform:uppercase;letter-spacing:1px;font-size:10px}.main{min-width:0}.panel{padding:22px;margin-bottom:16px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.heading h2{margin:0;font-size:22px}.heading p{margin:4px 0 0;color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px;overflow-wrap:anywhere}.display{background:#0b1727;border:1px solid var(--line);border-radius:17px;padding:18px;text-align:right;margin-bottom:14px}.expression{color:var(--muted);min-height:22px;font-size:13px}.result{font-size:clamp(32px,6vw,48px);font-weight:650;overflow-wrap:anywhere}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.keys button{padding:16px 8px;font-size:18px}.keys .op{color:var(--accent2)}.keys .equal{background:var(--accent);color:#09201f;font-weight:800}.keys .wide{grid-column:span 2}.field{display:grid;gap:6px}.field label{color:var(--muted);font-size:12px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row .grow{flex:1}.counter-list{display:grid;gap:10px}.counter{background:#0d1929;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.counter h3{margin:0 0 3px;font-size:15px}.counter .meta{font-size:12px;color:var(--muted)}.countnum{font-size:28px;font-weight:750;text-align:right}.counter-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:7px}.counter-actions button{padding:7px 12px}.pill{font-size:11px;color:var(--accent);border:1px solid #37645e;border-radius:30px;padding:3px 8px}.muted{color:var(--muted)}.result-box{padding:16px;border-radius:14px;background:#0d1929;border:1px solid var(--line);margin-top:12px}.result-box strong{font-size:25px;color:var(--accent)}.history{display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.hidden{display:none!important}.footer{color:var(--muted);font-size:11px;text-align:center;padding:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e7fff9;color:#102a27;padding:10px 16px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.mini{font-size:12px;padding:7px 10px}
+@media(max-width:760px){.app{padding:16px 13px 35px}.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:5px;padding:7px}.nav small{display:none}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px 12px}.top{align-items:flex-start}.top-actions button{font-size:12px;padding:8px}.panel{padding:16px}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.counter{grid-template-columns:1fr}.countnum{text-align:left}.counter-actions{justify-content:flex-start}.heading h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">P</div><div><h1>ProCount</h1><p>全能计算中心 · 专业版</p></div></div>
+ <div class="top-actions"><button class="ghost" id="exportBtn">导出数据</button><button class="ghost" id="resetBtn">重置演示数据</button></div>
+</header>
+<div class="layout">
+ <nav class="nav" aria-label="主导航">
+  <small>工作台</small>
+  <button class="active" data-page="home">⌂　总览</button>
+  <button data-page="calc">＋　智能计算器</button>
+  <button data-page="counters">◎　多项目计数</button>
+  <small>专业工具</small>
+  <button data-page="finance">￥　财务计算</button>
+  <button data-page="convert">⇄　单位换算</button>
+  <button data-page="history">◷　操作记录</button>
+ </nav>
+ <main class="main">
+  <section id="home" class="page">
+   <div class="panel">
+    <div class="heading"><div><h2>工作总览</h2><p>计算、计数与常用工具集中在一个地方。</p></div><span class="pill">本机保存</span></div>
+    <div class="grid3">
+     <div class="stat"><span>计数项目</span><strong id="homeProjects">0</strong></div>
+     <div class="stat"><span>累计计数</span><strong id="homeTotal">0</strong></div>
+     <div class="stat"><span>计算记录</span><strong id="homeCalcs">0</strong></div>
+    </div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="heading"><div><h2>快速计算</h2><p>直接进入计算器处理数字。</p></div></div><button class="primary" data-go="calc">打开智能计算器 →</button></div>
+    <div class="panel"><div class="heading"><div><h2>快速计数</h2><p>创建多个独立项目，分别累计。</p></div></div><button class="primary" data-go="counters">管理计数项目 →</button></div>
+   </div>
+   <div class="panel"><div class="heading"><div><h2>最近活动</h2><p>最近的计算和计数变化。</p></div><button class="mini ghost" data-go="history">查看全部</button></div><div id="recentHome" class="history"></div></div>
+  </section>
+
+  <section id="calc" class="page hidden">
+   <div class="panel">
+    <div class="heading"><div><h2>智能计算器</h2><p>支持连续运算、百分比、括号、幂运算和历史记录。</p></div></div>
+    <div class="display"><div id="calcExpr" class="expression">准备就绪</div><div id="calcDisplay" class="result">0</div></div>
+    <div class="keys" id="keys">
+     <button data-key="C">清空</button><button data-key="(" class="op">(</button><button data-key=")" class="op">)</button><button data-key="÷" class="op">÷</button>
+     <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="×" class="op">×</button>
+     <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="-" class="op">−</button>
+     <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="+" class="op">+</button>
+     <button data-key="0" class="wide">0</button><button data-key=".">.</button><button data-key="=" class="equal">=</button>
+     <button data-key="⌫">⌫</button><button data-key="%">%</button><button data-key="^" class="op">xʸ</button><button data-key="±">±</button>
+    </div>
+   </div>
+   <div class="panel"><div class="heading"><div><h2>计算说明</h2><p>可用键盘输入表达式；百分比按当前数值除以 100 处理。</p></div></div><div class="muted">示例： (1280 + 360) × 0.85　　或　　2500 × 3.5%</div></div>
+  </section>
+
+  <section id="counters" class="page hidden">
+   <div class="panel">
+    <div class="heading"><div><h2>多项目计数</h2><p>每个项目独立累计，可设置步长、备注并随时调整。</p></div></div>
+    <div class="row" style="margin-bottom:14px"><input id="newCounterName" class="grow" placeholder="例如：入库箱数、来访人数、完成任务"><button id="addCounter" class="primary">＋ 新建</button></div>
+    <div id="counterList" class="counter-list"></div>
+   </div>
+  </section>
+
+  <section id="finance" class="page hidden">
+   <div class="panel">
+    <div class="heading"><div><h2>财务计算</h2><p>折扣、税额、利润与毛利率快速估算。</p></div></div>
+    <div class="grid2">
+     <div class="field"><label>原价 / 成本金额</label><input id="fBase" type="number" value="1000" min="0"></div>
+     <div class="field"><label>折扣 / 税率（%）</label><input id="fRate" type="number" value="15" step="0.01"></div>
+    </div>
+    <div class="row" style="margin-top:13px"><button id="discountBtn" class="primary">计算折后价</button><button id="taxBtn">计算含税价</button></div>
+    <div id="financeResult" class="result-box"><span class="muted">计算结果</span><br><strong>¥ 850.00</strong><div class="muted">节省 ¥150.00</div></div>
+    <div class="divider"></div>
+    <h3>利润计算</h3>
+    <div class="grid2">
+     <div class="field"><label>销售收入</label><input id="revenue" type="number" value="1500"></div>
+     <div class="field"><label>总成本</label><input id="cost" type="number" value="900"></div>
+    </div>
+    <div id="profitResult" class="result-box"><span class="muted">利润 / 毛利率</span><br><strong>¥ 600.00</strong><div class="muted">毛利率 40.00%</div></div>
+   </div>
+  </section>
+
+  <section id="convert" class="page hidden">
+   <div class="panel">
+    <div class="heading"><div><h2>单位换算</h2><p>长度、重量、容量与温度常用换算。</p></div></div>
+    <div class="grid2">
+     <div class="field"><label>数值</label><input id="convValue" type="number" value="1"></div>
+     <div class="field"><label>换算类别</label><select id="convType"><option value="length">长度</option><option value="weight">重量</option><option value="volume">容量</option><option value="temp">温度</option></select></div>
+     <div class="field"><label>从</label><select id="convFrom"></select></div>
+     <div class="field"><label>到</label><select id="convTo"></select></div>
+    </div>
+    <div class="result-box"><span class="muted">换算结果</span><br><strong id="convResult">100 厘米</strong></div>
+   </div>
+  </section>
+
+  <section id="history" class="page hidden">
+   <div class="panel"><div class="heading"><div><h2>操作记录</h2><p>查看计算记录与计数变化。</p></div><button id="clearHistory" class="danger mini">清空记录</button></div><div id="historyList" class="history"></div></div>
+  </section>
+ </main>
+</div>
+<div class="footer">ProCount · 网页应用原型 2.0 · 数据保存在当前浏览器设备中</div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const storeKey='procount_v2_data';
+const initial=()=>({counters:[{id:1,name:'示例：完成任务',value:12,step:1},{id:2,name:'示例：入库箱数',value:36,step:1}],history:[],calculations:[]});
+let data;try{data=JSON.parse(localStorage.getItem(storeKey))||initial()}catch{data=initial()}
+function save(){localStorage.setItem(storeKey,JSON.stringify(data));renderAll()}
+function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function log(text){data.history.unshift({text,time:new Date().toLocaleString()});data.history=data.history.slice(0,150)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+function renderCounters(){
+ $('counterList').innerHTML=data.counters.length?data.counters.map(c=>`<div class="counter"><div><h3>${escapeHtml(c.name)}</h3><div class="meta">步长 <input aria-label="步长" type="number" min="1" max="1000000" value="${c.step}" data-step="${c.id}" style="width:82px;padding:5px 7px;display:inline-block">　<span class="pill">独立计数</span></div><div class="counter-actions"><button data-adjust="${c.id}" data-delta="-1">−</button><button data-adjust="${c.id}" data-delta="1" class="primary">＋ 增加</button><button data-reset="${c.id}">归零</button><button data-delete="${c.id}" class="danger">删除</button></div></div><div><div class="countnum">${Number(c.value).toLocaleString()}</div><div class="meta" style="text-align:right">当前数量</div></div></div>`).join(''):'<div class="empty">还没有计数项目。创建第一个项目开始吧。</div>';
+ document.querySelectorAll('[data-adjust]').forEach(b=>b.onclick=()=>{let c=data.counters.find(x=>x.id==b.dataset.adjust);c.value=Math.max(0,Number(c.value)+Number(b.dataset.delta)*Number(c.step));log(`${c.name}：${b.dataset.delta==='1'?'+':'−'}${c.step}，当前 ${c.value}`);save()});
+ document.querySelectorAll('[data-step]').forEach(i=>i.onchange=()=>{let c=data.counters.find(x=>x.id==i.dataset.step);c.step=Math.max(1,Number(i.value)||1);save()});
+ document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{let c=data.counters.find(x=>x.id==b.dataset.reset);if(confirm(`将「${c.name}」归零？`)){c.value=0;log(`${c.name}：重置为 0`);save()}});
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{let c=data.counters.find(x=>x.id==b.dataset.delete);if(confirm(`删除「${c.name}」？`)){data.counters=data.counters.filter(x=>x.id!=c.id);log(`删除计数项目：${c.name}`);save()}});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHistory(){
+ const items=data.history.map(x=>`<div class="history-item"><span>${escapeHtml(x.text)}</span><span class="muted">${escapeHtml(x.time)}</span></div>`).join('');
+ $('historyList').innerHTML=items||'<div class="empty">暂无操作记录</div>';
+ $('recentHome').innerHTML=data.history.slice(0,5).map(x=>`<div class="history-item"><span>${escapeHtml(x.text)}</span><span class="muted">${escapeHtml(x.time)}</span></div>`).join('')||'<div class="empty">还没有活动记录</div>';
+}
+function renderAll(){renderCounters();renderHistory();$('homeProjects').textContent=data.counters.length;$('homeTotal').textContent=data.counters.reduce((s,c)=>s+Number(c.value),0).toLocaleString();$('homeCalcs').textContent=data.calculations.length}
+$('addCounter').onclick=()=>{let name=$('newCounterName').value.trim();if(!name){toast('请先输入项目名称');return}data.counters.push({id:Date.now(),name,value:0,step:1});log(`新建计数项目：${name}`);$('newCounterName').value='';save();toast('项目已创建')};
+let expr='',justDone=false;
+function updateCalc(){ $('calcDisplay').textContent=expr||'0';$('calcExpr').textContent=justDone?'计算完成':'输入表达式' }
+function calcKey(k){
+ if(k==='C'){expr='';justDone=false}
+ else if(k==='⌫'){expr=expr.slice(0,-1);justDone=false}
+ else if(k==='±'){if(!expr)expr='-';else if(/^-?\d*\.?\d+$/.test(expr)){expr=String(-Number(expr))}else expr='-('+expr+')';justDone=false}
+ else if(k==='='){
+  try{let e=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!e||!/^[0-9+\-*/().\s%*]+$/.test(e))throw Error();let value=Function('"use strict";return ('+e+')')();if(!Number.isFinite(value))throw Error();let out=Number(value.toPrecision(12));data.calculations.unshift({expr,result:out,time:new Date().toLocaleString()});data.calculations=data.calculations.slice(0,100);log(`计算：${expr} = ${out}`);expr=String(out);justDone=true;save()}catch{toast('表达式无效，请检查输入')}
+ }
+ else {if(justDone&&/[0-9.(]/.test(k))expr='';expr+=k;justDone=false}
+ updateCalc();
+}
+$('keys').addEventListener('click',e=>{let b=e.target.closest('button[data-key]');if(b)calcKey(b.dataset.key)});
+document.addEventListener('keydown',e=>{if(!$('calc').classList.contains('hidden')){if(/[0-9().+\-*/%]/.test(e.key)&&e.key.length===1)calcKey(e.key.replace('*','×').replace('/','÷'));else if(e.key==='Enter'||e.key==='=')calcKey('=');else if(e.key==='Backspace')calcKey('⌫');else if(e.key==='Escape')calcKey('C')}});
+function money(n){return '¥ '+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+$('discountBtn').onclick=()=>{let b=Number($('fBase').value),r=Number($('fRate').value),v=b*(1-r/100);$('financeResult').innerHTML=`<span class="muted">折后价格</span><br><strong>${money(v)}</strong><div class="muted">节省 ${money(b-v)} · 折扣 ${r}%</div>`};
+$('taxBtn').onclick=()=>{let b=Number($('fBase').value),r=Number($('fRate').value),v=b*(1+r/100);$('financeResult').innerHTML=`<span class="muted">含税金额</span><br><strong>${money(v)}</strong><div class="muted">税额 ${money(v-b)} · 税率 ${r}%</div>`};
+function profit(){let r=Number($('revenue').value),c=Number($('cost').value),p=r-c,m=r===0?0:p/r*100;$('profitResult').innerHTML=`<span class="muted">利润 / 毛利率</span><br><strong>${money(p)}</strong><div class="muted">毛利率 ${m.toFixed(2)}%</div>`}
+$('revenue').oninput=profit;$('cost').oninput=profit;
+const units={
+ length:{'米':1,'千米':1000,'厘米':.01,'毫米':.001,'英尺':.3048,'英寸':.0254},
+ weight:{'千克':1,'克':.001,'吨':1000,'磅':.45359237,'毫克':.000001},
+ volume:{'升':1,'毫升':.001,'立方米':1000,'美制加仑':3.785411784},
+ temp:{'摄氏度':1,'华氏度':1,'开尔文':1}
+};
+function fillUnits(){let type=$('convType').value,keys=Object.keys(units[type]);$('convFrom').innerHTML=keys.map(x=>`<option>${x}</option>`).join('');$('convTo').innerHTML=keys.map(x=>`<option>${x}</option>`).join('');if(type==='length'){$('convFrom').value='米';$('convTo').value='厘米'}else if(type==='weight'){$('convFrom').value='千克';$('convTo').value='克'}else if(type==='volume'){$('convFrom').value='升';$('convTo').value='毫升'}else{$('convFrom').value='摄氏度';$('convTo').value='华氏度'}convert()}
+function convert(){let v=Number($('convValue').value)||0,t=$('convType').value,f=$('convFrom').value,to=$('convTo').value,res;if(t==='temp'){let c=f==='华氏度'?(v-32)*5/9:f==='开尔文'?v-273.15:v;res=to==='华氏度'?c*9/5+32:to==='开尔文'?c+273.15:c}else res=v*units[t][f]/units[t][to];$('convResult').textContent=`${Number(res.toPrecision(10)).toLocaleString('zh-CN')} ${to}`}
+$('convType').onchange=fillUnits;['convValue','convFrom','convTo'].forEach(id=>$(id).addEventListener('input',convert));$('convFrom').onchange=convert;$('convTo').onchange=convert;
+$('clearHistory').onclick=()=>{if(confirm('确定清空操作记录？')){data.history=[];save()}};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ProCount-数据备份.json';a.click();URL.revokeObjectURL(url);toast('数据备份已导出')};
+$('resetBtn').onclick=()=>{if(confirm('将恢复初始演示数据，并覆盖当前本机数据？')){data=initial();save();expr='';updateCalc();toast('已恢复演示数据')}};
+fillUnits();renderAll();updateCalc();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body>
+</html>
